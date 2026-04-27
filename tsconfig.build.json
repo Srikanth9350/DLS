@@ -6,5 +6,13 @@
     "emitDeclarationOnly": true
   },
   "include": ["src"],
-  "exclude": ["node_modules", "dist", "demo", "**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx", "src/test"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "demo",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.stories.tsx",
+    "src/test"
+  ]
 }

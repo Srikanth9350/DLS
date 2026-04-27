@@ -17,6 +17,6 @@
     "allowSyntheticDefaultImports": true,
     "types": ["vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "demo", ".mybook"],
+  "include": ["src", "demo", ".storybook"],
   "exclude": ["node_modules", "dist"]
 }

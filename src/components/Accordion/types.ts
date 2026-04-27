@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 export type AccordionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -14,6 +14,8 @@ export interface AccordionProps {
   /** Heading level wrapping each item header. Default: 3. */
   headingLevel?: AccordionHeadingLevel;
   className?: string;
+  /** Inline style on the root element. Escape hatch for one-off overrides. */
+  style?: CSSProperties;
 }
 
 export interface AccordionItemProps {
@@ -22,4 +24,7 @@ export interface AccordionItemProps {
   header: ReactNode;
   children: ReactNode;
   disabled?: boolean;
+  className?: string;
+  /** Inline style on the item wrapper. Escape hatch for one-off overrides. */
+  style?: CSSProperties;
 }

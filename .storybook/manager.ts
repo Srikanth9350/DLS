@@ -5,7 +5,7 @@ addons.setConfig({
   showToolbar: false,
   theme: create({
     base: 'dark',
-    brandTitle: 'MyBook',
+    brandTitle: 'DLS Accordion',
     brandUrl: '/',
     brandTarget: '_self',
   }),

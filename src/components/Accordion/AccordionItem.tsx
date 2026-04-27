@@ -9,7 +9,14 @@ import {
 } from './Accordion.styles';
 import type { AccordionItemProps } from './types';
 
-export function AccordionItem({ id, header, children, disabled = false }: AccordionItemProps) {
+export function AccordionItem({
+  id,
+  header,
+  children,
+  disabled = false,
+  className,
+  style,
+}: AccordionItemProps) {
   const { expandedItems, toggleItem, headingLevel } = useAccordionContext();
   const expanded = expandedItems.includes(id);
 
@@ -22,7 +29,7 @@ export function AccordionItem({ id, header, children, disabled = false }: Accord
   const Heading = `h${headingLevel}` as const;
 
   return (
-    <StyledItem data-item-id={id}>
+    <StyledItem data-item-id={id} className={className} style={style}>
       <StyledHeading as={Heading}>
         <StyledHeaderButton
           type="button"

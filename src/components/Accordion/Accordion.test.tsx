@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { renderWithUser } from '../../test/renderWithUser';
 import { Accordion } from './Accordion';
 
@@ -76,15 +77,62 @@ describe('Accordion', () => {
 
   describe('when shouldAllowMultipleExpanded is false', () => {
     test('only one panel is visible at a time', async () => {
-      const { user } = renderWithUser(
-        renderAccordion({ shouldAllowMultipleExpanded: false })
-      );
+      const { user } = renderWithUser(renderAccordion({ shouldAllowMultipleExpanded: false }));
       const buttons = screen.getAllByRole('button');
       await user.click(buttons[0]);
       expect(screen.getByText('Content for panel one')).toBeVisible();
       await user.click(buttons[2]);
       expect(screen.getByText('Content for panel three')).toBeVisible();
       expect(screen.queryByText('Content for panel one')).toBeNull();
+    });
+  });
+
+  describe('controlled state', () => {
+    test('calls the parent change handler and reflects the parent state', async () => {
+      function ControlledAccordion() {
+        const [expandedItems, setExpandedItems] = useState<string[]>(['one']);
+
+        return (
+          <Accordion expandedItems={expandedItems} onExpandedItemsChange={setExpandedItems}>
+            <Accordion.Item id="one" header="Panel one">
+              Content for panel one
+            </Accordion.Item>
+            <Accordion.Item id="two" header="Panel two">
+              Content for panel two
+            </Accordion.Item>
+          </Accordion>
+        );
+      }
+
+      const { user } = renderWithUser(<ControlledAccordion />);
+
+      expect(screen.getByText('Content for panel one')).toBeVisible();
+      await user.click(screen.getByRole('button', { name: 'Panel two' }));
+
+      expect(screen.getByText('Content for panel one')).toBeVisible();
+      expect(screen.getByText('Content for panel two')).toBeVisible();
+    });
+  });
+
+  describe('disabled items', () => {
+    test('does not open a disabled item', async () => {
+      const { user } = renderWithUser(
+        <Accordion>
+          <Accordion.Item id="enabled" header="Enabled panel">
+            Enabled content
+          </Accordion.Item>
+          <Accordion.Item id="disabled" header="Disabled panel" disabled>
+            Disabled content
+          </Accordion.Item>
+        </Accordion>
+      );
+
+      const disabledButton = screen.getByRole('button', { name: 'Disabled panel' });
+      expect(disabledButton).toBeDisabled();
+
+      await user.click(disabledButton);
+
+      expect(screen.queryByText('Disabled content')).toBeNull();
     });
   });
 
@@ -105,6 +153,39 @@ describe('Accordion', () => {
         expect(labelledBy).toBeTruthy();
         expect(document.getElementById(labelledBy!)).toBeInTheDocument();
       });
+    });
+  });
+
+  describe('style and className overrides', () => {
+    test('forwards className and style to the root element', () => {
+      render(
+        <Accordion className="custom-root" style={{ maxWidth: 600 }}>
+          <Accordion.Item id="a" header="A">
+            A body
+          </Accordion.Item>
+        </Accordion>
+      );
+      const root = screen.getByTestId('dls-accordion');
+      expect(root).toHaveClass('custom-root');
+      expect(root).toHaveStyle({ maxWidth: '600px' });
+    });
+
+    test('forwards className and style to each item wrapper', () => {
+      render(
+        <Accordion>
+          <Accordion.Item
+            id="a"
+            header="A"
+            className="custom-item"
+            style={{ borderInlineStart: '4px solid rgb(0, 111, 207)' }}
+          >
+            A body
+          </Accordion.Item>
+        </Accordion>
+      );
+      const item = document.querySelector('[data-item-id="a"]')!;
+      expect(item).toHaveClass('custom-item');
+      expect(item).toHaveStyle({ borderInlineStart: '4px solid rgb(0, 111, 207)' });
     });
   });
 });

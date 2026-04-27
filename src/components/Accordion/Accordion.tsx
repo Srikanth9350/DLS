@@ -12,6 +12,7 @@ export function Accordion({
   onExpandedItemsChange,
   headingLevel = 3,
   className,
+  style,
 }: AccordionProps) {
   const isControlled = controlledExpandedItems !== undefined;
   const [internalExpanded, setInternalExpanded] = useState<string[]>(
@@ -44,7 +45,7 @@ export function Accordion({
 
   return (
     <AccordionContext.Provider value={contextValue}>
-      <StyledAccordion className={className} data-testid="dls-accordion">
+      <StyledAccordion className={className} style={style} data-testid="dls-accordion">
         {children}
       </StyledAccordion>
     </AccordionContext.Provider>

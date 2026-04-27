@@ -1,7 +1,7 @@
 {
   "name": "@dls/accordion",
   "version": "0.1.0",
-  "description": "Accessible, flexible Accordion component for the DLS component library.",
+  "description": "Accessible, flexible Accordion component for a design-system library.",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -17,10 +17,14 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint . --ext .ts,.tsx",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"demo/**/*.{ts,tsx,html}\" \".storybook/**/*.{ts,tsx,html}\" \"*.{json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"demo/**/*.{ts,tsx,html}\" \".storybook/**/*.{ts,tsx,html}\" \"*.{json,md}\"",
     "typecheck": "tsc --noEmit",
-    "mybook": "storybook dev -c .mybook -p 6007 --no-open --disable-telemetry --no-version-updates",
-    "build-mybook": "storybook build -c .mybook -o mybook-static --disable-telemetry"
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "verify:push": "npm run verify && npm run build-storybook",
+    "setup-hooks": "git config core.hooksPath .githooks",
+    "storybook": "storybook dev -c .storybook -p 6007 --no-open --disable-telemetry --no-version-updates",
+    "build-storybook": "storybook build -c .storybook -o storybook-static --disable-telemetry"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

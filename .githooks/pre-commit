@@ -1,0 +1,15 @@
+#!/bin/sh
+
+set -e
+
+echo "Running pre-commit checks..."
+
+echo "Checking staged whitespace..."
+git diff --cached --check
+
+npm run format:check
+npm run lint
+npm run typecheck
+npm test
+
+echo "Pre-commit checks passed."
